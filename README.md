@@ -2,23 +2,28 @@
 
 Turn a dense answer, a long argument or a Lean proof into a short, source-grounded explanation. The guide shows the decisive steps and where the branches meet. A reader can ask about a particular step later.
 
-[中文快速开始](README.zh-CN.md) · [How the controller works](docs/architecture.md) · [What 18 pilots changed](docs/evidence.md) · [Standalone skill](skills/graph-narrative-v2/SKILL.md)
+[Examples](examples/README.md) · [Architecture](docs/architecture.md) · [Evidence from 18 pilots](docs/evidence.md) · [Graph Narrative Skill](https://github.com/noMushroomw/graph_narrative)
 
-This repository offers two independent ways to work.
+## Examples
 
-| Use | What you get |
-|---|---|
-| Python controller | Separate source mapping, writing, revision and review calls. Optional questions and blind evaluation. |
-| `graph-narrative-v2` skill | The writing method, references and revision checks in one context. Copy just its directory. |
+- [**Did the new queue work?**](examples/queue.md) The median wait for completed tickets fell from 12 minutes to 8. Read the original note, the answer and its reasoning graph, or [replay the example offline](#try-it-offline).
+- 😂 [**xQc’s seven-minute horror game pitch**](fun/README.md) became a 153-word brief after one round of repairs.
+- **A complete Lean proof.** [Twelve points on a circle defeat fifty colors](https://github.com/noMushroomw/openai-lean-results/blob/main/proofs/GrahamSpherical/README.md) traces one theorem through 18 project modules. The [walkthrough](examples/README.md#run-the-spherical-ramsey-example) shows how to load the original statement and its dependencies.
 
-The runner never loads the skill. The skill never invokes the runner. Both work without any pilot files. The quantitative results describe the pilot, not a benchmark of these newly packaged releases.
+Browse [OpenAI Math proof guides](https://github.com/noMushroomw/openai-lean-results) for English explanations, graphs and the corresponding Lean files. Main results and individual lemmas are listed separately.
+
+## How it works
+
+The controller freezes the source and question. A mapper records the decisive operations in a private graph. An author drafts and revises the guide using only the source and the request. An independent review checks the guide against both. If a correction is needed, the author gets one attempt and the reviewer checks again. Unresolved guides are withheld.
+
+A follow-up answers one question without changing the accepted guide. Optional evaluation compares a blind retelling with the source graph. It reports what the guide supports, what the reader recovered and where the two agree.
 
 ## Try it offline
 
-Use Python 3.10+ from the checkout. The runner uses the standard library. The following **scripted example** replays fixed responses for one queue trial. It needs no credentials and makes no model calls.
+Use Python 3.10+ from the checkout. The runner uses the standard library. The following **scripted example** reads the [input alone](examples/queue-input.md) and replays fixed responses for the [worked queue example](examples/queue.md). It needs no credentials and makes no model calls.
 
 ```sh
-python -m gn_agent run examples/queue.md --question "Should we roll out the queue?" --out runs/demo --adapter examples/replay.py
+python -m gn_agent run examples/queue-input.md --question "Should we roll out the queue?" --out runs/demo --adapter examples/replay.py
 python -m gn_agent expand runs/demo --section 3 --ask "Why can the median miss abandonments?" --out runs/detail --adapter examples/replay.py
 python -m gn_agent evaluate runs/demo --out runs/measure --adapter examples/replay.py
 ```
@@ -51,18 +56,10 @@ python -m gn_agent resume runs/article --reply reply.json
 
 Use the new packet and ticket for each step. A trusted Python adapter can automate the same exchange with `--adapter path/to/adapter.py`. It receives the whole packet as UTF-8 JSON on stdin and emits just the role's JSON object on stdout. The controller attaches the ticket. Each call starts a process in an empty temporary working directory. This is context separation only. The adapter runs with your permissions.
 
-## Install the skill
-
-Copy [`skills/graph-narrative-v2/`](skills/graph-narrative-v2) including its references to your host's skills directory. For Codex the default location is `~/.codex/skills/graph-narrative-v2/`. Invoke it with a document and a request such as this one.
-
-> Use $graph-narrative-v2 to explain the original proof to a graduate student. Keep the hypotheses and proof route. Show how the local calculation gives the global bound.
-
-The new name lets it coexist with [the original Graph Narrative skill](https://github.com/noMushroomw/graph_narrative). The old skill informed the early experiments. This version consolidates the later agent workflow into one portable skill.
-
 ## Development
 
 ```sh
 python -m unittest discover -s tests -v
 ```
 
-Optional installation with `python -m pip install .` provides the `gn` command. Install the skill separately. The public `tests/` directory contains small regression tests. Historical runs in `test/`, local jobs in `runs/` and environment files stay out of Git. A job contains original documents, prompts and model outputs. Share only the reviewed files you intend to distribute.
+Optional installation with `python -m pip install .` provides the `gn` command. The public `tests/` directory contains small regression tests. Historical runs in `test/`, local jobs in `runs/` and environment files stay out of Git. A job contains original documents, prompts and model outputs. Share only the reviewed files you intend to distribute.

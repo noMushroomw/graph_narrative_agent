@@ -1,6 +1,6 @@
 # Agent architecture
 
-The unit of work is a single question about an immutable source packet. Production and evaluation have separate outputs. A successful run does not need a reader, a hidden test suite, another repository or an incumbent skill to set its length.
+The unit of work is a single question about an immutable source packet. Production and evaluation have separate outputs. The author can finish a guide without running a reader study. An optional length target comes from the user.
 
 ```mermaid
 flowchart TD
@@ -68,7 +68,7 @@ There is one revision and at most one repair. A second failed review closes the 
 
 ## Lean input
 
-Use a trusted checkout at a known revision. Put the target file first. Place the exact header in a plain text file beginning with `theorem` or `lemma` and ending just before the outer `:=`. Pass the full declaration name, plus additional project files when needed.
+The [spherical Ramsey walkthrough](../examples/README.md#run-the-spherical-ramsey-example) uses a complete main result. Use a trusted checkout at a known revision. Put the target file first. Place the exact header in a plain text file beginning with `theorem` or `lemma` and ending just before the outer `:=`. Pass the full declaration name, plus additional project files when needed.
 
 ```sh
 python -m gn_agent run project/MyProof/Main.lean --lean-root project --theorem MyProof.main --statement target.txt --question "Explain every branch of the original proof." --out runs/theorem

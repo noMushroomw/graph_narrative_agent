@@ -1,6 +1,6 @@
 # How 18 pilots informed the release
 
-The original [Graph Narrative skill](https://github.com/noMushroomw/graph_narrative) introduced claim graphs, typed relations, conditional conclusions, ordering, abstraction and source checks. The experiments tested ways to turn those ideas into a system with isolated roles. The [new portable skill](../skills/graph-narrative-v2/SKILL.md) brings the useful writing decisions back into a single context.
+The pilots explored how to explain dense answers and formal proofs while preserving the source's question, conditions and reasoning. The central design choice was to separate the author from the people or models checking the work. A source review can detect drift. A reader who sees only the guide can reveal a missing explanation.
 
 These were iterative development pilots with changing materials, models, prompts, measures and budgets. The table records design decisions. It is not a pooled estimate. Private source packets, partial attempts, generated variants and model logs are excluded from this release.
 
@@ -29,7 +29,7 @@ These were iterative development pilots with changing materials, models, prompts
 
 Three previously unused main targets were selected from [OpenAI Math at the fixed revision](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/formalization.yaml). They concern commuting derivations, the full dual of a forest space and the projection-body ratio in dimension twenty. The pilots used 93 project modules. Eleven supporting modules were shared with an earlier algebra example. The formal source checks were local to the experiment.
 
-| Three-source average across two reader rounds | Original full skill with self-revision | Independent short guide |
+| Three-source average across two reader rounds | Full single-context baseline with self-revision | Independent short guide |
 |---|---:|---:|
 | Joint action recovery | 80.46% | 83.52% |
 | Reader actions alone | 84.75% | 85.95% |
@@ -43,6 +43,8 @@ A separate follow-up used declared difficulties and 12 local retellings. Joint r
 
 A delimiter error affected 15 records in one private graph. The primary calculation excluded the damaged fields and retained 557 actions. Replaying the original fields yielded 591 actions and a 2.86 percentage point gap in the same direction. The released protocol uses JSON arrays throughout. Common model families, only one authored guide per condition and source, and no human readers limit generalization.
 
-## What stays outside the skill
+## What the controller carries forward
 
-The portable skill cannot create independent memory boundaries in one context. It does not simulate a blind reader, claim an independent audit, generate answer keys or assign itself a comprehension score. It also drops automatic pruning by numeric edge strength, compulsory stage counts, default expansion and open-ended optimization. Those decisions protect the purpose of the explanation. The new skill and packaged runner have not been compared head to head in the 18 pilots.
+Each guide gets one self-revision and an independent source check. A repair is limited to one pass. A reader sees the guide without the source graph. The controller records actions in arrays so a mathematical symbol cannot split a field. The reader can request a local explanation after publication.
+
+The comparison used the full [Graph Narrative](https://github.com/noMushroomw/graph_narrative) instructions available at the time, with self-revision. These figures describe pilot runs. They do not measure the current software against the current instructions.

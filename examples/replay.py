@@ -1,4 +1,4 @@
-"""Offline protocol demonstration for queue.md only. No model calls."""
+"""Offline protocol demonstration for queue-input.md only. No model calls."""
 
 import json
 import sys
@@ -7,9 +7,9 @@ from pathlib import Path
 packet = json.load(sys.stdin)
 data = packet["input"]
 if "documents" in data:
-    source = Path(__file__).with_name("queue.md").read_text(encoding="utf-8")
+    source = Path(__file__).with_name("queue-input.md").read_text(encoding="utf-8")
     if [f["text"] for f in data["documents"]] != [source]:
-        sys.exit("This recorded example supports only queue.md")
+        sys.exit("This recorded example supports only queue-input.md")
 
 nodes = [
     {"id": 1, "claim": "Completed tickets were faster", "parents": [], "source": 1,

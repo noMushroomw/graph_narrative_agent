@@ -11,7 +11,7 @@ from gn_agent.contracts import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLE = ROOT / "examples/queue.md"
+EXAMPLE = ROOT / "examples/queue-input.md"
 DEMO = ROOT / "examples/replay.py"
 
 GRAPH = {"nodes": [
@@ -60,7 +60,15 @@ class TestController(unittest.TestCase):
         answer = self.root / "answer"
         self.cli("expand", self.job, "--section", 3, "--ask", "Why?", "--out", answer,
                  "--adapter", DEMO)
-        self.assertIn("median", (answer / "answer.md").read_text())
+        follow_up = (answer / "answer.md").read_text(encoding="utf-8").strip()
+        self.assertIn("median", follow_up)
+        worked = (EXAMPLE.parent / "queue.md").read_text(encoding="utf-8")
+        note = EXAMPLE.read_text(encoding="utf-8").split("\n\n", 1)[1].strip()
+        guide = (self.job / "guide.md").read_text(encoding="utf-8").strip()
+        self.assertIn(note, worked)
+        self.assertIn("#" + guide.replace("\n## ", "\n### "), worked)
+        self.assertIn(follow_up, worked)
+        self.assertNotIn(follow_up, note)
         self.assertEqual(before, (self.job / "guide.md").read_bytes())
         result = self.root / "eval"
         self.cli("evaluate", self.job, "--out", result, "--adapter", DEMO)
