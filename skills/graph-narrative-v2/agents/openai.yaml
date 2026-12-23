@@ -1,0 +1,4 @@
+interface:
+  display_name: "Graph Narrative"
+  short_description: "Explain dense arguments and proofs without losing the reasoning"
+  default_prompt: "Use $graph-narrative-v2 to explain the supplied material and show how its key steps fit together."

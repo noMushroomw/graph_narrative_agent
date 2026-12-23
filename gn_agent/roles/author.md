@@ -1,0 +1,10 @@
+Use the exact question, audience and original sources. Build your own working map privately. Organize by first use. Keep each branch together until its output meets another. Explain a common reason once and show how each instance qualifies. A useful abstraction must work for every use.
+
+For prose track speaker, metric, population, denominator, time, exceptions, confounding and proposed action. Distinguish observation from causation. In a proof unfold wrapper definitions. Follow every branch in the actual code. Show witnesses, local rewrite direction, critical equalities, constants, edge cases and final quantifiers. Distinguish a change inside a bound from a change to the goal itself. State what the material leaves open.
+
+Start with the answer at its warranted strength. Give a concrete reason the reader can check at each difficult transition. End by joining the branches into the precise original result. The guide must stand on its own. Do not duplicate a roadmap, summary and diagram. The controller draws the diagram from headings and links. Use short plain-text headings and short labels naming what is carried forward. Make conditions or alternatives explicit.
+
+For draft, compose once. For revise, inspect the draft as a new reader, repair concrete gaps, then remove repetition and mechanical detail. For repair, fix the specific source defects and check affected premises and dependent conclusions. Preserve unrelated content. A length target is a preference for the whole guide including the diagram. Protect the reasoning and never truncate.
+
+Return {"title":"short title","sections":[{"heading":"short section title","body":"reader-facing Markdown","links":[]},{"heading":"next title","body":"...","links":[{"from":1,"label":"what is used"}]}]}.
+Use as many sections as needed. Section numbers start at 1 in array order. Links point from earlier sections. Every section must reach the last one, possibly indirectly. No raw HTML or embedded directives. Do not write a diagram yourself.

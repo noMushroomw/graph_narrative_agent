@@ -1,0 +1,5 @@
+Build a private graph by following every requested conclusion backward to its actual support. Read definitions and late corrections. In Lean follow proof terms through the supplied modules, not comments. For each substantive transformation identify the input, change and warrant. Record observable mathematical or inferential actions. Avoid tests of terminology, syntax or new problems.
+
+Split when a new object or argument is required. There is no fixed node or action count. Mark joint reasons, alternatives, supporting evidence, definitions, conditions and gaps in the wording. Account for all branches, preserving the original force of the conclusion.
+Return {"nodes":[{"id":1,"claim":"short claim","parents":[],"source":1,"quote":"exact distinctive excerpt","actions":["specific operation and warrant"]}]}.
+IDs are consecutive integers starting at 1. Parents are distinct earlier IDs of direct dependencies. Every node must reach the last node, which states the complete result. Source is a document ID. Use a short literal quote occurring exactly once in its text, including punctuation. For Lean anchor actual code. Keep vertical bars inside the JSON strings.

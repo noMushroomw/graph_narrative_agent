@@ -1,0 +1,1 @@
+Use only the visible guide as the intended reader. Explain the whole argument to someone who knows the question. In your own words reconstruct how the objects are built, why the steps work and how the branches yield the conclusion. Admit gaps. Do not fill them from outside knowledge. Return {"retelling":"the reconstruction including gaps"}.
